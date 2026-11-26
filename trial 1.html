@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav & Diya — Wedding Invitation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #fdf8f5;
+      color: #3a1c1a;
+      overflow-x: hidden;
+    }
+
+    /* --- FULL-SCREEN CURTAIN OVERLAY --- */
+    #wedding-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: opacity 1.2s ease 0.8s, visibility 1.2s ease 0.8s;
+    }
+
+    /* Left & Right Palace Doors */
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at center, #63131f 0%, #3b0810 100%);
+      transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .left-door {
+      left: 0;
+      border-right: 3px solid #d4af37;
+    }
+
+    .right-door {
+      right: 0;
+      border-left: 3px solid #d4af37;
+    }
+
+    /* Center Monogram & Names */
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      color: #f3d58d;
+      text-align: center;
+      padding: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(45, 6, 12, 0.85);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .intro-content .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #e6c675;
+    }
+
+    .intro-content h2 {
+      font-size: 2.5rem;
+      font-weight: normal;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .intro-content .date {
+      font-size: 1rem;
+      letter-spacing: 4px;
+    }
+
+    /* Open Animation States */
+    #wedding-curtain.open .left-door {
+      transform: translateX(-100%);
+    }
+
+    #wedding-curtain.open .right-door {
+      transform: translateX(100%);
+    }
+
+    #wedding-curtain.open .intro-content {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    #wedding-curtain.open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Subtle Skip Button */
+    #skip-btn {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.3);
+      color: #f3d58d;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* --- MAIN INVITATION PAGE --- */
+    main {
+      min-height: 150vh;
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-section {
+      padding: 60px 20px;
+      border: 2px solid #d4af37;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-section h1 {
+      font-size: 2.6rem;
+      color: #5c111c;
+      margin: 15px 0;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #5a3e3b;
+    }
+
+    .events-section {
+      margin-top: 80px;
+      padding: 40px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOADING / CURTAIN SCREEN -->
+  <div id="wedding-curtain">
+    <div class="door left-door"></div>
+    <div class="door right-door"></div>
+
+    <div class="intro-content">
+      <p class="subtitle">Together with their families</p>
+      <h2>Aarav &amp; Diya</h2>
+      <p class="date">12 • 12 • 2026</p>
+    </div>
+
+    <button id="skip-btn">Skip Intro</button>
+  </div>
+
+  <!-- 2. MAIN WEDDING INVITATION -->
+  <main>
+    <section class="hero-section">
+      <p style="letter-spacing: 3px; text-transform: uppercase; color: #b08d32;">Shubh Vivah</p>
+      <h1>You Are Cordially Invited</h1>
+      <p>
+        We request the pleasure of your company as we celebrate love, laughter,
+        and happily ever after.
+      </p>
+    </section>
+
+    <section id="events" class="events-section">
+      <h2>Wedding Ceremonies</h2>
+      <p style="margin-top: 15px;">Mehendi • Sangeet • Wedding • Reception</p>
+    </section>
+  </main>
+
+  <!-- 3. SCRIPT TO OPEN DOORS & SMOOTH SCROLL -->
+  <script>
+    const curtain = document.getElementById("wedding-curtain");
+    const skipBtn = document.getElementById("skip-btn");
+
+    function openInvitation() {
+      if (curtain.classList.contains("open")) return;
+      curtain.classList.add("open");
+
+      // Smoothly scroll slightly down after the doors finish sliding open
+      setTimeout(() => {
+        window.scrollTo({
+          top: 120,
+          behavior: "smooth"
+        });
+      }, 1600);
+    }
+
+    // Automatically open after 6 seconds (6000ms)
+    const introTimer = setTimeout(openInvitation, 3000);
+
+    // Allow immediate skip on click/tap
+    skipBtn.addEventListener("click", () => {
+      clearTimeout(introTimer);
+      openInvitation();
+    });
+  </script>
+
+</body>
+</html>
